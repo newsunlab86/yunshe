@@ -1,0 +1,746 @@
+{
+  "common": {
+    "home": "主页",
+    "recent": "最近访问",
+    "favorites": "收藏夹",
+    "search": "搜索",
+    "ok": "确定",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "add": "新增",
+    "save": "保存",
+    "success": "成功",
+    "error": "错误",
+    "info": "提示",
+    "warning": "警告",
+    "back": "返回",
+    "confirm": "确认",
+    "loading": "加载中..."
+  },
+  "sidebar": {
+    "quick": "快捷",
+    "addTool": "新增服务"
+  },
+  "modal": {
+    "confirmDelete": "确认删除",
+    "deleteConfirmMessage": "你确定要删除这个项目吗？此操作无法撤销。",
+    "confirmDeleteDirectory": "是否确认要删除目录配置, 此操作不恢复？",
+    "confirmDeleteServer": "是否确认要删除服务器, 此操作不可逆？"
+  },
+  "notification": {
+    "deleteSuccess": "服务配置已经成功删除",
+    "deleteFail": "删除服务配置失败",
+    "createSuccess": "已创建",
+    "renameSuccess": "已重命名为",
+    "errorTitle": "错误",
+    "successTitle": "成功",
+    "addServerFail": "添加服务器失败",
+    "saveConfigFail": "保存配置信息失败",
+    "nameAndPathRequired": "名称和路径不能为空",
+    "uploadToolInfoFail": "上传文件时获取服务信息失败",
+    "uploading": "正在上传{{filename}}, 共({{i + 1}}/{{cnt}}...",
+    "uploadComplete": "{{cnt}}个文件上传完成",
+    "getToolListFail": "获取服务列表失败",
+    "getToolDetailFail": "获取服务详情失败",
+    "favoriteSuccess": "收藏成功",
+    "noServerConfigured": "没有配置可用的服务器",
+    "noWebOfficeTool": "没有配置可用的 weboffice 服务",
+    "storageNotFound": "存储不存在",
+    "getFileListFail": "获取文件列表失败",
+    "filePreviewToolInfoFail": "文件预览时无法获取服务信息",
+    "downloadDirectoryNotSupported": "不支持下载目录",
+    "downloadToolInfoFail": "文件下载时无法获取服务信息",
+    "downloadFail": "下载文件失败",
+    "duplicateDirectoryName": "重复的目录名",
+    "duplicateServerName": "重复的服务器名",
+    "readFileContentError": "读取文件内容错误"
+  },
+  "login": {
+    "title": "登录",
+    "identifier": "账号/邮箱/手机号",
+    "password": "密码",
+    "code": "验证码",
+    "sendCode": "发送验证码",
+    "noAccount": "还没有账户？",
+    "register": "立即注册",
+    "switchCodeLogin": "验证码登录",
+    "switchPwdLogin": "密码登录",
+    "resendCountdown": "{{countdown}}秒后重发",
+    "error": {
+      "loginFailed": "登录失败",
+      "sendCodeFailed": "验证码发送失败",
+      "registerFailed": "注册失败"
+    },
+    "success": {
+      "codeSent": "验证码已发送",
+      "loginSuccess": "登录成功"
+    }
+  },
+  "register": {
+    "title": "注册",
+    "email": "邮箱",
+    "password": "密码",
+    "confirmPassword": "确认密码",
+    "verificationCode": "验证码",
+    "sendCode": "发送验证码",
+    "sending": "发送中...",
+    "resendCountdown": "{{countdown}}秒后重发",
+    "placeholder": {
+      "email": "请输入邮箱地址",
+      "password": "请输入密码",
+      "confirmPassword": "请再次输入密码",
+      "verificationCode": "请输入验证码"
+    },
+    "error": {
+      "emptyEmail": "请先填写邮箱",
+      "emptyUserId": "请填写邮箱或手机号",
+      "emptyPassword": "请输入密码",
+      "passwordMismatch": "两次输入的密码不一致",
+      "passwordLength": "密码长度至少6位",
+      "emptyCode": "请输入验证码",
+      "sendCodeFailed": "验证码发送失败",
+      "sendCodeRetry": "验证码发送失败，请稍后重试",
+      "registerFailed": "注册失败",
+      "registerRetry": "注册请求失败，请稍后重试"
+    },
+    "success": {
+      "codeSent": "验证码已发送",
+      "registered": "注册成功，请登录"
+    }
+  },
+  "home": {
+    "searchPlaceholder": "让你的Robot帮你做事",
+    "startAI": "开始AI会话",
+    "fastTrans": "闪传",
+    "transitStation": "中转站",
+    "shortHand": "速记",
+    "noteBook": "记事本",
+    "noAiAssistant": "请先配置一个AI助手",
+    "setupWebRobot": {
+      "title": "配置AI助手",
+      "description": "您还没有配置Web机器人, 请先前往服务页面完成配置。",
+      "goToTools": "前往配置",
+      "hint": "配置完成后, 即可在此页面使用AI对话功能"
+    }
+  },
+  "profile": {
+    "title": "个人资料",
+    "basicInfo": "基本信息",
+    "username": "用户名",
+    "displayName": "显示名称",
+    "email": "邮箱",
+    "phone": "手机号",
+    "avatar": "头像",
+    "bio": "个人简介",
+    "changePassword": "修改密码",
+    "back": "返回",
+    "verifyEmail": "验证邮箱",
+    "verifyPhone": "验证手机",
+    "save": "保存",
+    "usernamePlaceholder": "用户名不可更改",
+    "displayNamePlaceholder": "请输入显示名称",
+    "emailPlaceholder": "请输入邮箱",
+    "phonePlaceholder": "请输入手机号",
+    "bioPlaceholder": "简单介绍一下自己",
+    "uploadAvatar": "上传新头像",
+    "avatarFormatHint": "支持 JPG、PNG 格式，大小不超过 2MB",
+    "error": {
+      "invalidImage": "请选择有效的图片文件(JPG/PNG)",
+      "imageSize": "文件大小不能超过2MB",
+      "emptyDisplayName": "显示名称不能为空",
+      "invalidEmail": "请输入有效的邮箱地址",
+      "invalidPhone": "请输入有效的手机号",
+      "emptyField": "请先输入{{field}}",
+      "avatarUpdateFailed": "头像更新失败",
+      "avatarUploadFailed": "头像上传失败，请稍后重试",
+      "verificationSendFailed": "验证码发送失败",
+      "verificationSendRetry": "验证码发送失败，请稍后重试",
+      "updateFailed": "更新失败",
+      "updateRetry": "更新请求失败，请稍后重试"
+    },
+    "success": {
+      "avatarUpdated": "头像更新成功",
+      "profileUpdated": "个人信息更新成功",
+      "verificationCodeSent": "验证码已发送至{{target}}"
+    }
+  },
+"changePassword": {
+    "title": "修改密码",
+    "oldPassword": "当前密码",
+    "newPassword": "新密码",
+    "confirmNewPassword": "确认新密码",
+    "passwordChanged": "密码修改成功，请重新登录",
+    "placeholder": {
+      "oldPassword": "请输入当前密码",
+      "newPassword": "请输入新密码",
+      "confirmNewPassword": "请再次输入新密码"
+    },
+    "error": {
+      "emptyOldPassword": "请输入当前密码",
+      "emptyNewPassword": "请输入新密码",
+      "passwordLength": "新密码长度至少6位",
+      "passwordMismatch": "两次输入的新密码不一致",
+      "changeFailed": "密码修改失败",
+      "requestFailed": "密码修改请求失败，请稍后重试"
+    }
+  },
+  "selectionDlg": {
+    "titleLang": "请选择语言"
+  },
+  "toolListBox": {
+    "deleteFailed": "删除服务配置失败",
+    "deleteConfirm": "确认要删除服务 {{displayName}} 吗？此操作不可恢复。",
+    "deleteSuccess": "服务配置已经成功删除"
+  },
+  "menu": {
+    "setting": "设置",
+    "lang": "语言",
+    "profile": "个人资料",
+    "logout": "退出登录",
+    "login": "登录",
+    "closeWindow": "关闭页面",
+    "closeOtherWindows": "关闭所有页面"
+  },
+  "newFileModal": {
+    "title": {
+      "newFolder": "新建目录",
+      "newFile": "新建文件",
+      "rename": "修改名称"
+    },
+    "label": {
+      "name": "名称"
+    },
+    "hint": {
+      "invalidCharacters": "请输入文件名称，不能包含以下字符:"
+    },
+    "error": {
+      "emptyName": "文件名称不能为空",
+      "invalidCharacters": "文件名称包含非法字符",
+      "fileExists": "已存在同名文件",
+      "getToolFail": "新建文件/文件夹时无法获取服务信息",
+      "renameFail": "重命名失败"
+    },
+    "success": {
+      "created": "'{{name}}' 已创建",
+      "renamed": "已重命名为 '{{name}}'"
+    }
+  },
+  "serverModal": {
+    "title": "服务器",
+    "label": {
+      "name": "名称",
+      "type": "类别",
+      "address": "地址",
+      "username": "用户名",
+      "password": "密码",
+      "apiKey": "API Key",
+      "model": "模型"
+    },
+    "placeholder": {
+      "name": "如: 我的RClone",
+      "rcloneAddr": "格式: https://rclone.com/api",
+      "rcloneUser": "文件服务器用户名",
+      "rclonePass": "用户密码",
+      "llmAddr": "格式: https://ark.cn-beijing.volces.com/api/v3",
+      "apiKey": "API Key",
+      "modelName": "模型名称"
+    },
+    "option": {
+      "selectServer": "请选择服务器",
+      "rcloneServer": "RClone",
+      "llmServer": "LLM服务器"
+    },
+    "hint": {
+      "selectServerFirst": "请选择服务器后进行配置。"
+    },
+    "error": {
+      "emptyNameAndType": "请输入服务器名称、选择类别",
+      "incompleteInfo": "请输入完整的服务器信息"
+    }
+  },
+  "terminalPage": {
+    "title": "终端",
+    "toolNotFound": "连接SSH时无法获取服务信息",
+    "sendDataError": "发送数据错误",
+    "connectError": "连接错误",
+    "disconnected": "已断开连接",
+    "connected": "已连接",
+    "reconnect": "重新连接",
+    "maxLimit": "重连次数已达上限，请手动点击[重新连接]按钮"
+  },
+  "recentPage": {
+    "title": {
+      "recent": "最近访问",
+      "favorites": "收藏夹"
+    },
+    "menu": {
+      "delete": "删除",
+      "openFolder": "打开目录",
+      "separator": "分隔符"
+    },
+    "table": {
+      "name": "名称",
+      "date": "日期",
+      "storage": "存储"
+    },
+    "notification": {
+      "selectItem": "请选择一条记录",
+      "deleteConfirm": "从最近访问记录中删除, 文件本身不会被删除，确认删除吗?",
+      "deleteSuccess": "成功删除一条最近访问记录。"
+    }
+  },
+  "chatPage": {
+    "menu": {
+      "history": "历史任务",
+      "create": "新任务"
+    },
+    "toolbar": {
+      "delete": "删除",
+      "edit": "编辑",
+      "favorite": "收藏",
+      "copy": "复制"
+    },
+    "placeholder": "让你的机器人帮你搞定一切",
+    "disclaimer": "智能助手可能会产生错误信息，请谨慎判断使用。",
+    "notification": {
+      "getListFail": "获取文件列表失败:",
+      "copySuccess": "复制成功！",
+      "deleteConfirm": "删除后将无法再恢复，确认是否删除？",
+      "deleteSuccess": "消息已经成功删除。",
+      "getFileInfoFail": "获取聊天消息文件信息失败",
+      "fileNotFound": "聊天消息文件不存在",
+      "canceled": "已取消执行",
+      "robotAppNotSupport": "机器人应用不支持"
+    },
+    "approval": {
+      "title": "工具审批请求",
+      "toolLabel": "工具名称",
+      "argsLabel": "调用参数",
+      "unknownTool": "未知工具",
+      "approveBtn": "同意",
+      "rejectBtn": "拒绝",
+      "approvedSuccess": "已同意，工具正在执行",
+      "approvedFail": "操作失败，请重试",
+      "rejectedSuccess": "已拒绝执行",
+      "rejectedFail": "操作失败，请重试",
+      "approvedStamp": "已同意",
+      "rejectedStamp": "已拒绝"
+    }
+  },
+  "filePage": {
+    "title": "文件",
+    "menu": {
+      "grid": "图标",
+      "list": "列表",
+      "terminal": "终端",
+      "separator": "分割线",
+      "newFolder": "新建文件夹",
+      "newFile": "新建文件",
+      "upload": "上传文件"
+    },
+    "toolbar": {
+      "download": "下载",
+      "delete": "删除",
+      "favorite": "收藏",
+      "rename": "改名",
+      "copy": "复制",
+      "cut": "剪切",
+      "paste": "粘贴"
+    },
+    "table": {
+      "name": "名称",
+      "date": "修改日期",
+      "type": "类型",
+      "detail": "详情"
+    },
+    "fileType": {
+      "bucket": "S3 Bucket",
+      "folder": "文件夹",
+      "file": "文件"
+    },
+    "loadMore": "加载更多...",
+    "notification": {
+      "selectFirst": "请先勾选项目",
+      "copied": "已复制 {{count}} 个项目",
+      "cut": "已剪切 {{count}} 个项目",
+      "sameServerOnly": "只能在同一个服务器下进行复制和剪切操作。",
+      "moving": "正在移动",
+      "copying": "正在复制",
+      "moveSuccess": "移动了 {{count}} 个项目",
+      "copySuccess": "复制了 {{count}} 个项目",
+      "moveFail": "移动失败，共 {{count}} 个项目无法移动",
+      "copyFail": "复制失败，共 {{count}} 个项目无法复制",
+      "complete": "{{action}}完成：{{success}} 个成功，{{fail}} 个失败",
+      "failItems": "{{action}}失败项",
+      "bucketCannotDelete": "选中的项目中包含 S3 Bucket，Bucket 不可被删除",
+      "deleting": "正在删除 {{count}} 个文件和目录...",
+      "deleteSuccess": "共 {{count}} 个项目删除成功",
+      "deleteFail": "共 {{count}} 个项目删除失败，请重试",
+      "deleteComplete": "删除完成：{{success}} 个成功，{{fail}} 个失败",
+      "deleteFailPaths": "删除失败：{{paths}}",
+      "deleteTitle": "删除",
+      "deleteConfirmSingle": "你确定要删除 '{{name}}' 吗？此操作无法撤销。",
+      "deleteConfirmMultiple": "你确定要删除这 {{count}} 个项目吗？此操作无法撤销。",
+      "noMore": "没有更多数据了",
+      "loadingMore": "加载更多数据..."
+    }
+  },
+  "mailPage": {
+    "menu": {
+      "grid": "图标",
+      "list": "列表",
+      "separator": "分割线",
+      "newFolder": "新建文件夹",
+      "newEmail": "新建邮件"
+    },
+    "fileType": {
+      "email": "邮件"
+    },
+    "notification": {
+      "updateSuccess": "修改邮件属性成功",
+      "updateFail": "修改邮件属性失败"
+    }
+  },
+  "taskPage": {
+    "title": "任务",
+    "menu": {
+      "grid": "图标",
+      "list": "列表",
+      "separator": "分割线",
+      "newTask": "新任务"
+    },
+    "toolbar": {
+      "delete": "删除",
+      "favorite": "收藏",
+      "rename": "改名"
+    },
+    "header": {
+      "back": "返回"
+    },
+    "fileType": {
+      "task": "任务"
+    },
+    "detail": {
+      "messages": "条消息"
+    },
+    "notification": {
+      "updateSuccess": "修改成功",
+      "updateFail": "修改失败"
+    }
+  },
+  "filePreviewPage": {
+    "header": {
+      "back": "返回"
+    },
+    "menu": {
+      "download": "下载"
+    },
+    "openWith": {
+      "markdown": "Markdown",
+      "code": "代码编辑器",
+      "image": "图片",
+      "video": "视频",
+      "audio": "音频",
+      "pdf": "PDF阅读器",
+      "weboffice": "Office/WPS"
+    },
+    "defaultView": {
+      "openWith": "打开方式",
+      "markdownEditor": "Markdown编辑器",
+      "fileName": "文件名",
+      "storage": "存储",
+      "location": "位置",
+      "type": "类型",
+      "file": "文件",
+      "modifiedDate": "修改日期",
+      "size": "大小"
+    },
+    "notification": {
+      "getToolFail": "文件预览时无法获取服务信息",
+      "previewError": "文件预览时出错"
+    }
+  },
+  "filePreviewPageMarkdown": {
+    "menu": {
+      "save": "保存"
+    },
+    "notification": {
+      "readError": "预览Markdown文件时读取文件内容错误",
+      "saveSuccess": "保存文件成功",
+      "saveFail": "保存文件失败"
+    }
+  },
+  "filePreviewPageCode": {
+    "menu": {
+      "save": "保存"
+    },
+    "notification": {
+      "readError": "读取文件内容错误",
+      "createEditorFail": "创建代码编辑器失败",
+      "saveSuccess": "保存文件成功",
+      "saveFail": "保存文件失败"
+    }
+  },
+  "filePreviewPageEmail": {
+    "menu": {
+      "attachment": "附件",
+      "forward": "转发",
+      "replyAll": "回复所有",
+      "reply": "回复"
+    },
+    "label": {
+      "from": "发件人:",
+      "to": "收件人:",
+      "cc": "抄送:",
+      "date": "时间:",
+      "flags": "Flags:"
+    },
+    "default": {
+      "subject": "无主题",
+      "empty": "无"
+    },
+    "notification": {
+      "formatError": "文件格式错误",
+      "readError": "预览Email时读取文件内容错误"
+    }
+  },
+  "sendEmailPage": {
+    "title": "新建邮件",
+    "header": {
+      "back": "返回"
+    },
+    "menu": {
+      "send": "发送",
+      "saveDraft": "保存草稿"
+    },
+    "label": {
+      "to": "收件人 *",
+      "cc": "抄送 (CC)",
+      "bcc": "密送 (BCC)",
+      "subject": "主题 *"
+    },
+    "placeholder": {
+      "to": "多个收件人请用分号分隔, 例: example1@example.com;example2@example.com",
+      "cc": "多个抄送人请用分号分隔,例: example1@example.com;example2@example.com",
+      "bcc": "多个密送人请用分号分隔, 例: example1@example.com;example2@example.com",
+      "subject": "输入邮件主题"
+    },
+    "button": {
+      "addAttachment": "添加附件"
+    },
+    "notification": {
+      "toEmpty": "收件人不能为空",
+      "subjectEmpty": "邮件主题不能为空",
+      "sendFail": "发送邮件失败",
+      "sendSuccess": "邮件发送成功",
+      "saveDraftSuccess": "邮件成功保存到草稿箱"
+    }
+  },
+  "toolPage": {
+    "title": "服务",
+    "header": {
+      "back": "返回"
+    },
+    "label": {
+      "tool": "服务",
+      "toolName": "服务名称",
+      "fileProxyServer": "文件代理服务器",
+      "llm": "LLM",
+      "app": "APP",
+      "server": "服务器",
+      "username": "用户名",
+      "password": "密码",
+      "apiServer": "API Server",
+      "imapHost": "收邮件服务器",
+      "smtpHost": "发邮件服务器",
+      "appId": "应用ID",
+      "clientId": "客户端ID",
+      "clientSecret": "客户端密钥",
+      "endpoint": "Endpoint",
+      "accessToken": "访问令牌",
+      "s3-provider": "供应商",
+      "aliyun": "阿里云",
+      "aws": "AWS",
+      "localDirectory": "本地目录",
+      "userId": "用户ID",
+      "runmode": "运行模式"
+    },
+    "placeholder": {
+      "toolName": "例如: 我的Google云盘",
+      "server": "http://example.com:port/",
+      "username": "Username",
+      "password": "Password",
+      "apiPrefix": "API Prefix",
+      "imapHost": "imap.yourserver.com:993",
+      "smtpHost": "smtp.yourserver.com:465",
+      "appId": "App ID",
+      "clientId": "Client ID",
+      "clientSecret": "Client Secret",
+      "endpoint": "EndPoint",
+      "accessToken": "Access Token"
+    },
+    "option": {
+      "none": "无",
+      "selectTool": "请选择服务",
+      "selectApp": "请选择APP",
+      "addServer": "+ 添加服务器",
+      "webdav": "WebDav文件",
+      "s3": "S3文件",
+      "rclone": "RClone文件",
+      "ssh": "SSH服务器",
+      "email": "Email",
+      "robot": "Robot",
+      "dingding": "钉钉",
+      "web": "Web",
+      "local": "本地文件",
+      "ding": "钉盘"
+    },
+    "runmodeOption": {
+      "noConfirm": "免确认",
+      "writeConfirm": "写操作确认",
+      "dangerConfirm": "高危操作确认"
+    },
+    "button": {
+      "save": "保存"
+    },
+    "notification": {
+      "nameEmpty": "服务名称不能为空",
+      "typeEmpty": "请选择服务",
+      "addToolFail": "新增服务失败",
+      "addToolSuccess": "新增服务成功",
+      "updateToolFail": "修改服务失败",
+      "updateToolSuccess": "修改服务成功",
+      "selectTool": "请选择一个服务",
+      "robotClientId": "请输入客户端ID、客户端密钥",
+      "s3Params": "请输入客户端ID、客户端密钥和Endpoint",
+      "sshUserPass": "请输入用户名和密码",
+      "urlEmpty": "请输入服务器",
+      "emailParams": "请输入用户名、密码和邮件服务器",
+      "webOfficeParams": "请输入AppID, API Server",
+      "addServerFail": "添加服务器失败",
+      "saveConfigFail": "保存配置信息失败",
+      "localDirectoryEmpty": "本地目录不能为空",
+      "dingParams": "请输入客户端ID、客户端密钥和用户ID"
+    }
+  },
+  "storageTabPage": {
+    "label": {
+      "storageTool": "存储服务",
+      "storageLocation": "存储位置"
+    },
+    "placeholder": {
+      "storageLocation": "例如：/config/params/"
+    },
+    "option": {
+      "selectStorageTool": "请选择存储服务"
+    },
+    "button": {
+      "back": "返回",
+      "save": "保存"
+    }
+  },
+  "webdavTabPage": {
+    "title": {
+      "settings": "WebDav设置",
+      "directory": "目录配置"
+    },
+    "label": {
+      "useSeparateAuth": "启动WebDav",
+      "username": "用户名",
+      "password": "密码",
+      "name": "名称",
+      "localDirectory": "存储目录",
+      "permissions": "权限"
+    },
+    "placeholder": {
+      "username": "请输入用户名",
+      "password": "请输入密码"
+    },
+    "option": {
+      "readOnly": "只读",
+      "readWrite": "读写"
+    },
+    "button": {
+      "save": "保存",
+      "addDirectory": "新增目录"
+    },
+    "notification": {
+      "nameAndPathRequired": "名称和路径不能为空",
+      "confirmDelete": "是否确认要删除目录配置, 此操作不恢复？"
+    }
+  },
+  "fileProxyTabPage": {
+    "title": {
+      "serverConfig": "服务器配置"
+    },
+    "button": {
+      "addServer": "+ 添加服务器"
+    },
+    "notification": {
+      "confirmDelete": "是否确认要删除服务器, 此操作不可逆？"
+    }
+  },
+  "settingPage": {
+    "title": "设置",
+    "header": {
+      "back": "返回"
+    },
+    "tab": {
+      "storage": "存储",
+      "webdav": "WebDav",
+      "server": "服务器"
+    },
+    "notification": {
+      "saveFail": "保存配置信息失败",
+      "saveSuccess": "设置已保存"
+    }
+  },
+  "searchPage": {
+    "title": "搜索",
+    "header": {
+      "back": "返回"
+    },
+    "notification": {
+      "noResults": "没有找到匹配 '{{query}}' 的项目"
+    }
+  },
+  "static": {
+    "sidebar": {
+      "quick": "快捷"
+    },
+    "search": {
+      "placeholder": "搜索"
+    },
+    "path": {
+      "home": "主页"
+    },
+    "modal": {
+      "cancel": "取消",
+      "ok": "确定"
+    },
+    "confirm": {
+      "title": "确认删除",
+      "message": "你确定要删除这个项目吗？此操作无法撤销。"
+    },
+    "loading": {
+      "text": "加载中..."
+    }
+  },
+  "mailPropsModal": {
+    "title": "邮件属性",
+    "label": {
+      "subject": "主题",
+      "uid": "UID",
+      "flags": "邮件 Flags"
+    },
+    "option": {
+      "seen": "已读",
+      "answered": "已回复",
+      "flagged": "标记",
+      "deleted": "删除标记",
+      "draft": "草稿箱",
+      "recent": "最新邮件"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+package generic
+
+import (
+	"context"
+	"fmt"
+	"path/filepath"
+
+	"github.com/cloudwego/eino-ext/components/tool/commandline"
+)
+
+type FullPlan struct {
+	TaskID     int           `json:"task_id,omitempty"`
+	Status     PlanStatus    `json:"status,omitempty"`
+	AgentName  string        `json:"agent_name,omitempty"`
+	Desc       string        `json:"desc,omitempty"`
+	ExecResult *SubmitResult `json:"exec_result,omitempty"`
+}
+
+type PlanStatus string
+
+const (
+	PlanStatusTodo    PlanStatus = "todo"
+	PlanStatusDoing   PlanStatus = "doing"
+	PlanStatusDone    PlanStatus = "done"
+	PlanStatusFailed  PlanStatus = "failed"
+	PlanStatusSkipped PlanStatus = "skipped"
+)
+
+var PlanStatusMapping = map[PlanStatus]string{
+	PlanStatusTodo:    "Doing",
+	PlanStatusDoing:   "Doing",
+	PlanStatusDone:    "Done",
+	PlanStatusFailed:  "Failed",
+	PlanStatusSkipped: "Skipped",
+}
+
+func (p *FullPlan) String() string {
+	status, ok := PlanStatusMapping[p.Status]
+	if !ok {
+		status = string(p.Status)
+	}
+	res := fmt.Sprintf("%d. **[%s]** %s", p.TaskID, status, p.Desc)
+	if p.ExecResult != nil {
+		res += fmt.Sprintf("\n%s", p.ExecResult.String())
+	}
+	return res
+}
+
+func (p *FullPlan) PlanString(n int) string {
+	if p.Status != PlanStatusDoing && p.Status != PlanStatusTodo {
+		return fmt.Sprintf("- [x] %d. %s", n, p.Desc)
+	}
+	return fmt.Sprintf("- [ ] %d. %s", n, p.Desc)
+}
+
+func FullPlan2String(plan []*FullPlan) string {
+	planStr := "### Task Plan\n"
+	for i, p := range plan {
+		planStr += p.PlanString(i+1) + "\n"
+	}
+	return planStr
+}
+
+func Write2PlanMD(ctx context.Context, op commandline.Operator, wd string, plan []*FullPlan) error {
+	planStr := FullPlan2String(plan)
+	filePath := filepath.Join(wd, "plan.md")
+	return op.WriteFile(ctx, filePath, planStr)
+}

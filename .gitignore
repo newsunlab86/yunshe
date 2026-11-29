@@ -1,0 +1,28 @@
+# User Data
+data/
+
+# User Workspace
+workspace/
+
+# Compiled Output
+yunshe
+yunshe.exe
+stream.exe
+stream
+
+# SSL Certificate
+ssl/
+*.key
+*.crt
+*.pem
+
+*.cfg
+!*_example.cfg
+*.log
+*.db
+*.bak
+received-files/
+.tmp*
+.vscode/
+.idea/
+.DS_Store

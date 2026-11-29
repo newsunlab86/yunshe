@@ -1,0 +1,747 @@
+{
+  "common": {
+    "home": "Home",
+    "recent": "Recent",
+    "favorites": "Favorites",
+    "search": "Search",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "save": "Save",
+    "success": "Success",
+    "error": "Error",
+    "info": "Info",
+    "warning": "Warning",
+    "back": "Back",
+    "confirm": "Confirm",
+    "loading": "Loading..."
+  },
+  "sidebar": {
+    "quick": "Quick",
+    "addTool": "Add Service"
+  },
+  "modal": {
+    "confirmDelete": "Confirm Delete",
+    "deleteConfirmMessage": "Are you sure you want to delete this item? This action cannot be undone.",
+    "confirmDeleteDirectory": "Are you sure you want to delete the directory configuration? This action cannot be undone.",
+    "confirmDeleteServer": "Are you sure you want to delete the server? This action cannot be undone."
+  },
+  "notification": {
+    "deleteSuccess": "Service configuration has been deleted successfully",
+    "deleteFail": "Failed to delete service configuration",
+    "createSuccess": "Created",
+    "renameSuccess": "Renamed to",
+    "errorTitle": "Error",
+    "successTitle": "Success",
+    "addServerFail": "Failed to add server",
+    "saveConfigFail": "Failed to save configuration",
+    "nameAndPathRequired": "Name and path are required",
+    "uploadToolInfoFail": "Failed to get service info when uploading file",
+    "uploading": "Uploading {{filename}}, {{i + 1}}/{{cnt}}...",
+    "uploadComplete": "{{cnt}} files uploaded successfully",
+    "getToolListFail": "Failed to get service list",
+    "getToolDetailFail": "Failed to get service detail",
+    "favoriteSuccess": "Favorited successfully",
+    "noServerConfigured": "No available server configured",
+    "noWebOfficeTool": "No available weboffice service configured",
+    "storageNotFound": "Storage not found",
+    "getFileListFail": "Failed to get file list",
+    "filePreviewToolInfoFail": "Failed to get service info when previewing file",
+    "downloadDirectoryNotSupported": "Downloading directories is not supported",
+    "downloadToolInfoFail": "Failed to get service info when downloading file",
+    "downloadFail": "Failed to download file",
+    "duplicateDirectoryName": "Duplicate directory name",
+    "duplicateServerName": "Duplicate server name",
+    "readFileContentError": "Error reading file content"
+  },
+  "login": {
+    "title": "Login",
+    "identifier": "Username/Email/Phone",
+    "password": "Password",
+    "code": "Verification Code",
+    "sendCode": "Send Code",
+    "noAccount": "Don't have an account?",
+    "register": "Register Now",
+    "switchCodeLogin": "Code Login",
+    "switchPwdLogin": "Password Login",
+    "resendCountdown": "Resend in {{countdown}}s",
+    "error": {
+      "loginFailed": "Login failed",
+      "sendCodeFailed": "Failed to send verification code",
+      "registerFailed": "Registration failed"
+    },
+    "success": {
+      "codeSent": "Verification code sent successfully",
+      "loginSuccess": "Login successful"
+    }
+  },
+  "register": {
+    "title": "Register",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "verificationCode": "Verification Code",
+    "sendCode": "Send Code",
+    "sending": "Sending...",
+    "resendCountdown": "Resend in {{countdown}}s",
+    "placeholder": {
+      "email": "Enter your email address",
+      "password": "Enter password",
+      "confirmPassword": "Confirm password",
+      "verificationCode": "Enter verification code"
+    },
+    "error": {
+      "emptyEmail": "Please enter your email first",
+      "emptyUserId": "Please enter email or phone number",
+      "emptyPassword": "Please enter password",
+      "passwordMismatch": "Passwords do not match",
+      "passwordLength": "Password must be at least 6 characters",
+      "emptyCode": "Please enter verification code",
+      "sendCodeFailed": "Failed to send verification code",
+      "sendCodeRetry": "Failed to send verification code, please try again later",
+      "registerFailed": "Registration failed",
+      "registerRetry": "Registration request failed, please try again later"
+    },
+    "success": {
+      "codeSent": "Verification code sent successfully",
+      "registered": "Registration successful, please login"
+    }
+  },
+  "home": {
+    "searchPlaceholder": "Let your robot handle everything for you",
+    "startAI": "Start AI Chat",
+    "fastTrans": "Quick Transfer",
+    "transitStation": "Transfer Station",
+    "shortHand": "Short Hand",
+    "noteBook": "Notebook",
+    "noAiAssistant": "Please configure an AI assistant first",
+    "setupWebRobot": {
+      "title": "Configure AI Assistant",
+      "description": "You haven't configured a Web robot yet, please go to the Services page to complete the configuration.",
+      "goToTools": "Go to Configure",
+      "hint": "After configuration, you can use the AI chat feature on this page"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "basicInfo": "Basic Info",
+    "username": "Username",
+    "displayName": "Display Name",
+    "email": "Email",
+    "phone": "Phone",
+    "avatar": "Avatar",
+    "bio": "Bio",
+    "changePassword": "Change Password",
+    "back": "Back",
+    "verifyEmail": "Verify Email",
+    "verifyPhone": "Verify Phone",
+    "save": "Save",
+    "usernamePlaceholder": "Username cannot be changed",
+    "displayNamePlaceholder": "Enter display name",
+    "emailPlaceholder": "Enter email",
+    "phonePlaceholder": "Enter phone number",
+    "bioPlaceholder": "Tell us about yourself",
+    "uploadAvatar": "Upload new avatar",
+    "avatarFormatHint": "Supports JPG, PNG formats, up to 2MB",
+    "error": {
+      "invalidImage": "Please select a valid image file (JPG/PNG)",
+      "imageSize": "File size cannot exceed 2MB",
+      "emptyDisplayName": "Display name cannot be empty",
+      "invalidEmail": "Please enter a valid email address",
+      "invalidPhone": "Please enter a valid phone number",
+      "emptyField": "Please enter {{field}} first",
+      "avatarUpdateFailed": "Failed to update avatar",
+      "avatarUploadFailed": "Failed to upload avatar, please try again later",
+      "verificationSendFailed": "Failed to send verification code",
+      "verificationSendRetry": "Failed to send verification code, please try again later",
+      "updateFailed": "Update failed",
+      "updateRetry": "Update request failed, please try again later"
+    },
+    "success": {
+      "avatarUpdated": "Avatar updated successfully",
+      "profileUpdated": "Profile updated successfully",
+      "verificationCodeSent": "Verification code sent to {{target}}"
+    }
+  },
+  "changePassword": {
+    "title": "Change Password",
+    "oldPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmNewPassword": "Confirm New Password",
+    "passwordChanged": "Password changed successfully, please log in again",
+    "placeholder": {
+      "oldPassword": "Enter current password",
+      "newPassword": "Enter new password",
+      "confirmNewPassword": "Confirm new password"
+    },
+    "error": {
+      "emptyOldPassword": "Please enter current password",
+      "emptyNewPassword": "Please enter new password",
+      "passwordLength": "New password must be at least 6 characters",
+      "passwordMismatch": "The new passwords do not match",
+      "changeFailed": "Failed to change password",
+      "requestFailed": "Password change request failed, please try again later"
+    }
+  },
+  "selectionDlg": {
+    "titleLang": "Select Language"
+  },
+   "toolListBox": {
+    "deleteFailed": "Delete service configuration failed",
+    "deleteConfirm": "Are you sure you want to delete service {{displayName}}?",
+    "deleteSuccess": "Service configuration deleted successfully."
+  },
+  "menu": {
+    "setting": "Setting",
+    "lang": "Language",
+    "profile": "Profile",
+    "logout": "Logout",
+    "login": "Login",
+    "closeWindow": "Close Page",
+    "closeOtherWindows": "Close All Pages"
+  },
+  "newFileModal": {
+    "title": {
+      "newFolder": "New Folder",
+      "newFile": "New File",
+      "rename": "Rename"
+    },
+    "label": {
+      "name": "Name"
+    },
+    "hint": {
+      "invalidCharacters": "Please enter a file name. The following characters are not allowed:"
+    },
+    "error": {
+      "emptyName": "File name cannot be empty",
+      "invalidCharacters": "File name contains invalid characters",
+      "fileExists": "A file with the same name already exists",
+      "getToolFail": "Failed to get service info when creating file/folder",
+      "renameFail": "Failed to rename"
+    },
+    "success": {
+      "created": "'{{name}}' created successfully",
+      "renamed": "Renamed to '{{name}}'"
+    }
+  },
+  "serverModal": {
+    "title": "Server",
+    "label": {
+      "name": "Name",
+      "type": "Type",
+      "address": "Address",
+      "username": "Username",
+      "password": "Password",
+      "apiKey": "API Key",
+      "model": "Model"
+    },
+    "placeholder": {
+      "name": "e.g., My RClone",
+      "rcloneAddr": "Format: https://rclone.com/api",
+      "rcloneUser": "File server username",
+      "rclonePass": "User password",
+      "llmAddr": "Format: https://ark.cn-beijing.volces.com/api/v3",
+      "apiKey": "API Key",
+      "modelName": "Model name"
+    },
+    "option": {
+      "selectServer": "Please select server",
+      "rcloneServer": "RClone",
+      "llmServer": "LLM Server"
+    },
+    "hint": {
+      "selectServerFirst": "Please select a server before configuring."
+    },
+    "error": {
+      "emptyNameAndType": "Please enter server name and select type",
+      "incompleteInfo": "Please enter complete server information"
+    }
+  },
+  "terminalPage": {
+    "title": "Terminal",
+    "toolNotFound": "Service can not be found when connecting SSH",
+    "sendDataError": "Send data error",
+    "connectError": "connect error",
+    "disconnected": "disconnected",
+    "connected": "connected",
+    "reconnect": "reconnect",
+    "maxLimit": "Max reconnect times reached, please click [reconnect] button to try again."
+  },
+  "recentPage": {
+    "title": {
+      "recent": "Recent",
+      "favorites": "Favorites"
+    },
+    "menu": {
+      "delete": "Delete",
+      "openFolder": "Open Folder",
+      "separator": "Separator"
+    },
+    "table": {
+      "name": "Name",
+      "date": "Date",
+      "storage": "Storage"
+    },
+    "notification": {
+      "selectItem": "Please select a record",
+      "deleteConfirm": "Delete from recent records, the file itself will not be deleted. Are you sure?",
+      "deleteSuccess": "Successfully deleted a recent record."
+    }
+  },
+  "chatPage": {
+    "menu": {
+      "history": "History",
+      "create": "New Task"
+    },
+    "toolbar": {
+      "delete": "Delete",
+      "edit": "Edit",
+      "favorite": "Favorite",
+      "copy": "Copy"
+    },
+    "placeholder": "Let your robot handle everything for you",
+    "disclaimer": "AI assistant may generate incorrect information. Please use with caution.",
+    "notification": {
+      "getListFail": "Failed to get file list:",
+      "copySuccess": "Copied successfully!",
+      "deleteConfirm": "Cannot be recovered after deletion. Confirm deletion?",
+      "deleteSuccess": "Message deleted successfully.",
+      "getFileInfoFail": "Failed to get chat message file info",
+      "fileNotFound": "Chat message file does not exist",
+      "canceled": "Execution canceled",
+      "robotAppNotSupport": "Robot app not supported"
+    },
+    "approval": {
+      "title": "Tool Approval Request",
+      "toolLabel": "Tool Name",
+      "argsLabel": "Arguments",
+      "unknownTool": "Unknown Tool",
+      "approveBtn": "Approve",
+      "rejectBtn": "Reject",
+      "approvedSuccess": "Approved, tool is executing",
+      "approvedFail": "Operation failed, please retry",
+      "rejectedSuccess": "Execution rejected",
+      "rejectedFail": "Operation failed, please retry",
+      "approvedStamp": "Approved",
+      "rejectedStamp": "Rejected"
+    }
+  },
+  "filePage": {
+    "title": "Files",
+    "menu": {
+      "grid": "Grid",
+      "list": "List",
+      "terminal": "Terminal",
+      "separator": "Separator",
+      "newFolder": "New Folder",
+      "newFile": "New File",
+      "upload": "Upload"
+    },
+    "toolbar": {
+      "download": "Download",
+      "delete": "Delete",
+      "favorite": "Favorite",
+      "rename": "Rename",
+      "copy": "Copy",
+      "cut": "Cut",
+      "paste": "Paste"
+    },
+    "table": {
+      "name": "Name",
+      "date": "Modified Date",
+      "type": "Type",
+      "detail": "Detail"
+    },
+    "fileType": {
+      "bucket": "S3 Bucket",
+      "folder": "Folder",
+      "file": "File"
+    },
+    "loadMore": "Load More...",
+    "notification": {
+      "selectFirst": "Please select items first",
+      "copied": "Copied {{count}} items",
+      "cut": "Cut {{count}} items",
+      "sameServerOnly": "Copy and cut operations can only be performed on the same server.",
+      "moving": "Moving",
+      "copying": "Copying",
+      "moveSuccess": "Moved {{count}} items",
+      "copySuccess": "Copied {{count}} items",
+      "moveFail": "Move failed, {{count}} items cannot be moved",
+      "copyFail": "Copy failed, {{count}} items cannot be copied",
+      "complete": "{{action}} completed: {{success}} succeeded, {{fail}} failed",
+      "failItems": "{{action}} failed items",
+      "bucketCannotDelete": "Selected items include S3 Bucket. Buckets cannot be deleted.",
+      "deleting": "Deleting {{count}} files and directories...",
+      "deleteSuccess": "Successfully deleted {{count}} items",
+      "deleteFail": "Failed to delete {{count}} items, please retry",
+      "deleteComplete": "Deletion completed: {{success}} succeeded, {{fail}} failed",
+      "deleteFailPaths": "Delete failed: {{paths}}",
+      "deleteTitle": "Delete",
+      "deleteConfirmSingle": "Are you sure you want to delete '{{name}}'? This action cannot be undone.",
+      "deleteConfirmMultiple": "Are you sure you want to delete these {{count}} items? This action cannot be undone.",
+      "noMore": "No more data",
+      "loadingMore": "Loading more data..."
+    }
+  },
+  "mailPage": {
+    "menu": {
+      "grid": "Grid",
+      "list": "List",
+      "separator": "Separator",
+      "newFolder": "New Folder",
+      "newEmail": "New Email"
+    },
+    "fileType": {
+      "email": "Email"
+    },
+    "notification": {
+      "updateSuccess": "Email properties updated successfully",
+      "updateFail": "Failed to update email properties"
+    }
+  },
+  "taskPage": {
+    "title": "Tasks",
+    "menu": {
+      "grid": "Grid",
+      "list": "List",
+      "separator": "Separator",
+      "newTask": "New Task"
+    },
+    "toolbar": {
+      "delete": "Delete",
+      "favorite": "Favorite",
+      "rename": "Rename"
+    },
+    "header": {
+      "back": "Back"
+    },
+    "fileType": {
+      "task": "Task"
+    },
+    "detail": {
+      "messages": "messages"
+    },
+    "notification": {
+      "updateSuccess": "Update successful",
+      "updateFail": "Update failed"
+    }
+  },
+  "filePreviewPage": {
+    "header": {
+      "back": "Back"
+    },
+    "menu": {
+      "download": "Download"
+    },
+    "openWith": {
+      "markdown": "Markdown",
+      "code": "Code Editor",
+      "image": "Image",
+      "video": "Video",
+      "audio": "Audio",
+      "pdf": "PDF Reader",
+      "weboffice": "Office/WPS"
+    },
+    "defaultView": {
+      "openWith": "Open With",
+      "markdownEditor": "Markdown Editor",
+      "fileName": "File Name",
+      "storage": "Storage",
+      "location": "Location",
+      "type": "Type",
+      "file": "File",
+      "modifiedDate": "Modified Date",
+      "size": "Size"
+    },
+    "notification": {
+      "getToolFail": "Failed to get service when previewing file",
+      "previewError": "Error previewing file"
+    }
+  },
+  "filePreviewPageMarkdown": {
+    "menu": {
+      "save": "Save"
+    },
+    "notification": {
+      "readError": "Error reading file content when previewing Markdown file",
+      "saveSuccess": "File saved successfully",
+      "saveFail": "Failed to save file"
+    }
+  },
+  "filePreviewPageCode": {
+    "menu": {
+      "save": "保存"
+    },
+    "notification": {
+      "readError": "读取文件内容错误",
+      "createEditorFail": "创建代码编辑器失败",
+      "saveSuccess": "保存文件成功",
+      "saveFail": "保存文件失败"
+    }
+  },
+  "filePreviewPageEmail": {
+    "menu": {
+      "attachment": "Attachment",
+      "forward": "Forward",
+      "replyAll": "Reply All",
+      "reply": "Reply"
+    },
+    "label": {
+      "from": "From:",
+      "to": "To:",
+      "cc": "CC:",
+      "date": "Date:",
+      "flags": "Flags:"
+    },
+    "default": {
+      "subject": "No Subject",
+      "empty": "None"
+    },
+    "notification": {
+      "formatError": "File format error",
+      "readError": "Error reading file content when previewing Email"
+    }
+  },
+  "sendEmailPage": {
+    "title": "New Email",
+    "header": {
+      "back": "Back"
+    },
+    "menu": {
+      "send": "Send",
+      "saveDraft": "Save Draft"
+    },
+    "label": {
+      "to": "To *",
+      "cc": "CC",
+      "bcc": "BCC",
+      "subject": "Subject *"
+    },
+    "placeholder": {
+      "to": "Multiple recipients separated by semicolon, e.g.: example1@example.com;example2@example.com",
+      "cc": "Multiple CC recipients separated by semicolon, e.g.: example1@example.com;example2@example.com",
+      "bcc": "Multiple BCC recipients separated by semicolon, e.g.: example1@example.com;example2@example.com",
+      "subject": "Enter email subject"
+    },
+    "button": {
+      "addAttachment": "Add Attachment"
+    },
+    "notification": {
+      "toEmpty": "Recipient cannot be empty",
+      "subjectEmpty": "Email subject cannot be empty",
+      "sendFail": "Failed to send email",
+      "sendSuccess": "Email sent successfully",
+      "saveDraftSuccess": "Email saved to drafts successfully"
+    }
+  },
+  "toolPage": {
+    "title": "Services",
+    "header": {
+      "back": "Back"
+    },
+    "label": {
+      "tool": "Service",
+      "toolName": "Service Name",
+      "fileProxyServer": "File Proxy Server",
+      "llm": "LLM",
+      "app": "APP",
+      "server": "Server",
+      "username": "Username",
+      "password": "Password",
+      "apiServer": "API Server",
+      "imapHost": "IMAP Server",
+      "smtpHost": "SMTP Server",
+      "appId": "App ID",
+      "clientId": "Client ID",
+      "clientSecret": "Client Secret",
+      "endpoint": "Endpoint",
+      "accessToken": "Access Token",
+      "s3-provider": "Provider",
+      "aliyun": "Aliyun",
+      "aws": "AWS",
+      "localDirectory": "Local Directory",
+      "userId": "User ID",
+      "runmode": "Run Mode"
+    },
+    "placeholder": {
+      "toolName": "e.g.: My Google Drive",
+      "server": "http://example.com:port/",
+      "username": "Username",
+      "password": "Password",
+      "apiPrefix": "API Prefix",
+      "imapHost": "imap.yourserver.com:993",
+      "smtpHost": "smtp.yourserver.com:465",
+      "appId": "App ID",
+      "clientId": "Client ID",
+      "clientSecret": "Client Secret",
+      "endpoint": "EndPoint",
+      "accessToken": "Access Token",
+      "userId": "DingTalk userid"
+    },
+    "option": {
+      "none": "None",
+      "selectTool": "Select Service",
+      "selectApp": "Select APP",
+      "addServer": "+ Add Server",
+      "webdav": "WebDav Files",
+      "s3": "S3 Files",
+      "rclone": "RClone Files",
+      "ssh": "SSH Server",
+      "email": "Email",
+      "robot": "Robot",
+      "dingding": "DingTalk",
+      "web": "Web",
+      "local": "Local File",
+      "ding": "DingTalk Drive"
+    },
+    "runmodeOption": {
+      "noConfirm": "No Confirmation",
+      "writeConfirm": "Write Operation Confirmation",
+      "dangerConfirm": "Danger Operation Confirmation"
+    },
+    "button": {
+      "save": "Save"
+    },
+    "notification": {
+      "nameEmpty": "Service name cannot be empty",
+      "typeEmpty": "Please select a service",
+      "addToolFail": "Failed to add service",
+      "addToolSuccess": "Service added successfully",
+      "updateToolFail": "Failed to update service",
+      "updateToolSuccess": "Service updated successfully",
+      "selectTool": "Please select a service",
+      "robotClientId": "Please enter Client ID and Client Secret",
+      "s3Params": "Please enter Client ID, Client Secret and Endpoint",
+      "sshUserPass": "Please enter username and password",
+      "urlEmpty": "Please enter server",
+      "emailParams": "Please enter username, password and mail server",
+      "webOfficeParams": "Please enter AppID, API Server",
+      "localDirectoryEmpty": "Local directory cannot be empty",
+      "dingParams": "Please enter Client ID, Client Secret and User ID",
+      "addServerFail": "Failed to add server",
+      "saveConfigFail": "Failed to save configuration"
+    }
+  },
+  "storageTabPage": {
+    "label": {
+      "storageTool": "Storage Service",
+      "storageLocation": "Storage Location"
+    },
+    "placeholder": {
+      "storageLocation": "e.g.: /config/params/"
+    },
+    "option": {
+      "selectStorageTool": "Select Storage Service"
+    },
+    "button": {
+      "back": "Back",
+      "save": "Save"
+    }
+  },
+  "webdavTabPage": {
+    "title": {
+      "settings": "WebDav Settings",
+      "directory": "Directory Configuration"
+    },
+    "label": {
+      "useSeparateAuth": "Enable WebDav",
+      "username": "Username",
+      "password": "Password",
+      "name": "Name",
+      "localDirectory": "Remote Directory",
+      "permissions": "Permissions"
+    },
+    "placeholder": {
+      "username": "Enter username",
+      "password": "Enter password"
+    },
+    "option": {
+      "readOnly": "Read Only",
+      "readWrite": "Read/Write"
+    },
+    "button": {
+      "save": "Save",
+      "addDirectory": "Add Directory"
+    },
+    "notification": {
+      "nameAndPathRequired": "Name and path cannot be empty",
+      "confirmDelete": "Are you sure you want to delete this directory configuration? This action cannot be undone."
+    }
+  },
+  "fileProxyTabPage": {
+    "title": {
+      "serverConfig": "Server Configuration"
+    },
+    "button": {
+      "addServer": "+ Add Server"
+    },
+    "notification": {
+      "confirmDelete": "Are you sure you want to delete the server? This action cannot be undone."
+    }
+  },
+  "settingPage": {
+    "title": "Settings",
+    "header": {
+      "back": "Back"
+    },
+    "tab": {
+      "storage": "Storage",
+      "webdav": "WebDav",
+      "server": "Server"
+    },
+    "notification": {
+      "saveFail": "Failed to save configuration",
+      "saveSuccess": "Settings saved"
+    }
+  },
+  "searchPage": {
+    "title": "Search",
+    "header": {
+      "back": "Back"
+    },
+    "notification": {
+      "noResults": "No items matching '{{query}}' were found"
+    }
+  },
+  "static": {
+    "sidebar": {
+      "quick": "Quick"
+    },
+    "search": {
+      "placeholder": "Search"
+    },
+    "path": {
+      "home": "Home"
+    },
+    "modal": {
+      "cancel": "Cancel",
+      "ok": "OK"
+    },
+    "confirm": {
+      "title": "Confirm Delete",
+      "message": "Are you sure you want to delete this item? This action cannot be undone."
+    },
+    "loading": {
+      "text": "Loading..."
+    }
+  },
+  "mailPropsModal": {
+    "title": "Mail Properties",
+    "label": {
+      "subject": "Subject",
+      "uid": "UID",
+      "flags": "Mail Flags"
+    },
+    "option": {
+      "seen": "Seen",
+      "answered": "Answered",
+      "flagged": "Flagged",
+      "deleted": "Deleted",
+      "draft": "Draft",
+      "recent": "Recent"
+    }
+  }
+}
