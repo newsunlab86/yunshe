@@ -359,6 +359,16 @@
       "folder": "Folder",
       "file": "File"
     },
+    "drop": {
+      "releaseToUpload": "Release to upload files or folders (nested directories supported)"
+    },
+    "uploadModal": {
+      "title": "Upload Files",
+      "dropHint": "Drop files or folders here",
+      "dropSub": "Multiple files, folders and nested contents supported",
+      "pickFiles": "Choose Files",
+      "pickFolder": "Choose Folder"
+    },
     "loadMore": "Load More...",
     "notification": {
       "selectFirst": "Please select items first",

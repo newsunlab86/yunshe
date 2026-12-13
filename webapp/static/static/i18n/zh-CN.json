@@ -359,6 +359,16 @@
       "folder": "文件夹",
       "file": "文件"
     },
+    "drop": {
+      "releaseToUpload": "释放鼠标以上传文件或文件夹（支持多级目录）"
+    },
+    "uploadModal": {
+      "title": "上传文件",
+      "dropHint": "将文件或文件夹拖拽到此处",
+      "dropSub": "支持多选文件、文件夹及子目录内容",
+      "pickFiles": "选择文件",
+      "pickFolder": "选择文件夹"
+    },
     "loadMore": "加载更多...",
     "notification": {
       "selectFirst": "请先勾选项目",

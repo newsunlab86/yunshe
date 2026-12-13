@@ -457,6 +457,41 @@
 
     <input type="file" id="file-upload" multiple class="hidden" data-fs="", data-remote="" />
 
+    <div id="drop-overlay" class="hidden fixed inset-0 z-50 bg-primary/10 flex items-center justify-center pointer-events-none">
+        <div class="bg-white rounded-xl shadow-xl px-10 py-8 border-2 border-dashed border-primary flex flex-col items-center gap-3">
+            <i class="fa fa-cloud-upload text-5xl text-primary"></i>
+            <p id="drop-overlay-text" class="text-lg font-medium text-neutral-700"></p>
+        </div>
+    </div>
+
+    <div id="upload-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div id="upload-modal-content" class="bg-white rounded-lg w-full max-w-lg shadow-dropdown transform transition-all duration-300 scale-95 opacity-0">
+            <div class="flex p-5 border-b border-neutral-200 justify-between items-center">
+                <h3 id="upload-modal-title" class="font-bold text-neutral-700"></h3>
+                <button id="upload-modal-close" type="button" class="text-neutral-400 hover:text-neutral-600">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="p-5">
+                <div id="upload-dropzone" class="border-2 border-dashed border-neutral-300 rounded-lg px-6 py-12 text-center cursor-pointer hover:border-primary hover:bg-accent/40 transition-colors">
+                    <i class="fa fa-cloud-upload text-4xl text-neutral-400"></i>
+                    <p id="upload-dropzone-hint" class="mt-3 text-neutral-700 font-medium"></p>
+                    <p id="upload-dropzone-sub" class="text-sm text-neutral-400 mt-1"></p>
+                    <div class="mt-5 flex gap-2 justify-center">
+                        <button id="upload-pick-files" type="button" class="btn-primary px-4 py-2 rounded-md">
+                            <i class="fa fa-file-o mr-1"></i><span id="upload-pick-files-text"></span>
+                        </button>
+                        <button id="upload-pick-folder" type="button" class="btn-secondary px-4 py-2 rounded-md">
+                            <i class="fa fa-folder-o mr-1"></i><span id="upload-pick-folder-text"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="file" id="file-upload-modal" multiple class="hidden" />
+    <input type="file" id="file-upload-modal-dir" multiple webkitdirectory directory class="hidden" />
+
     <script>
         const appPath = '/'
 
@@ -3786,7 +3821,13 @@
             this.onm('new-file-btn', 'click', (e)=> {new NewFileModal({ isDir: false, path: this.props.path, action: 'create'}).open()})
             this.onm('new-email-btn', 'click', (e)=> {openSinglePage(new SendEmailPage({path: this.props.path}))})
 
-            this.onm('upload-btn', 'click', (e)=>_Elements.fileUpload.click(e))
+            this.onm('upload-btn', 'click', (e)=>{
+                if(!window.matchMedia('(max-width: 767px)').matches) {
+                    openUploadModal(this.props.path)
+                } else {
+                    _Elements.fileUpload.click(e)
+                }
+            })
 
             this.onm('view-grid-btn', 'click', (e)=>this.onSwitchViewModeClick('grid'))
             this.onm('view-list-btn', 'click', (e)=>this.onSwitchViewModeClick('list'))
@@ -4007,6 +4048,84 @@
 
             window.history.pushState({}, '', appPath + this.props.path.fs + '/' + remote)
             this.actionBar.setState({hasClipboardItems: _States.clipboard.items.length > 0});
+
+            if(!window.matchMedia('(max-width: 767px)').matches) {
+                this.setupDragDrop()
+            }
+        }
+
+        setupDragDrop() {
+            const dropZone = _Elements.fileMain
+            if(!dropZone) {
+                return
+            }
+            const overlay = document.getElementById('drop-overlay')
+            const overlayText = document.getElementById('drop-overlay-text')
+            let dragCounter = 0
+
+            const hasFiles = (e) => {
+                if(!e.dataTransfer || !e.dataTransfer.types) {
+                    return false
+                }
+                return Array.from(e.dataTransfer.types).includes('Files')
+            }
+            const showOverlay = () => {
+                if(overlayText) {
+                    overlayText.textContent = i18n.t('filePage.drop.releaseToUpload')
+                }
+                if(overlay) {
+                    overlay.classList.remove('hidden')
+                }
+            }
+            const hideOverlay = () => {
+                if(overlay) {
+                    overlay.classList.add('hidden')
+                }
+            }
+
+            this.on(dropZone, 'dragenter', (e) => {
+                if(!hasFiles(e)) {
+                    return
+                }
+                e.preventDefault()
+                dragCounter++
+                showOverlay()
+            })
+            this.on(dropZone, 'dragover', (e) => {
+                if(!hasFiles(e)) {
+                    return
+                }
+                e.preventDefault()
+                if(e.dataTransfer) {
+                    e.dataTransfer.dropEffect = 'copy'
+                }
+            })
+            this.on(dropZone, 'dragleave', (e) => {
+                if(!hasFiles(e)) {
+                    return
+                }
+                e.preventDefault()
+                dragCounter--
+                if(dragCounter <= 0) {
+                    dragCounter = 0
+                    hideOverlay()
+                }
+            })
+            this.on(dropZone, 'drop', async (e) => {
+                if(!hasFiles(e)) {
+                    return
+                }
+                e.preventDefault()
+                e.stopPropagation()
+                dragCounter = 0
+                hideOverlay()
+                const entries = await collectDroppedFiles(e.dataTransfer)
+                if(entries.length === 0) {
+                    return
+                }
+                const path = this.props.path
+                uploadFilesWithPaths(path.fs, path.remote, entries)
+            })
         }
 
         onFavoriteFilesClick(e) {
@@ -6651,6 +6770,10 @@
 
         mobileBottomToolbar: document.getElementById('mobile-bottom-toolbar'),
         fileUpload: document.getElementById('file-upload'),
+        uploadModal: document.getElementById('upload-modal'),
+        uploadModalContent: document.getElementById('upload-modal-content'),
+        fileUploadModal: document.getElementById('file-upload-modal'),
+        fileUploadModalDir: document.getElementById('file-upload-modal-dir'),
         serverList: document.getElementById("server-list-container"),
     };
 
@@ -6787,39 +6910,275 @@
          _Objects.notificationBox = null
     }
 
-    function onFileUploadChange(e) {
-        let path = _Elements.fileUpload.dataset
-        if(!path.fs) {
-            path = parseFilePath(window.location.pathname)
-        }
-        const cnt = e.target.files.length
+    function uploadFilesWithPaths(fs, baseRemote, entries) {
+        const cnt = entries.length
         if(cnt <= 0) {
             return
         }
 
-        const openTool = getTool(path.fs)
+        const openTool = getTool(fs)
         if(!openTool) {
             showNotification(i18n.t('common.error'), i18n.t('notification.uploadToolInfoFail'), 'error');
             return
         }
 
         let promises = []
-        for(let i = 0; i < cnt; i++) {
-            const file = e.target.files[i]
+        entries.forEach((item, i) => {
+            const file = item.file
+            const relativePath = item.relativePath || ''
+            const lastSlash = relativePath.lastIndexOf('/')
+            const subDir = lastSlash >= 0 ? relativePath.slice(0, lastSlash) : ''
+            const remote = subDir ? (baseRemote ? baseRemote + '/' + subDir : subDir) : baseRemote
             showNotification(i18n.t('common.info'), i18n.t('notification.uploading', {filename: file.name, i, cnt}),  'info');
-            const p = uploadFile(path.fs, path.remote, file)
-            promises.push(p)
-        }
+            promises.push(uploadFile(fs, remote, file))
+        })
 
         if (promises.length > 0) {
-            Promise.all(promises).then(resp => {
+            Promise.all(promises).then(() => {
                 showNotification(i18n.t('common.success'), i18n.t('notification.uploadComplete', {cnt}), 'success');
-                //doLoadFiles(path.fs, path.remote);
-                _Elements.fileUpload.value = '';
-                _Elements.fileUpload.dataset.fs = ''
-                _Elements.fileUpload.dataset.remote = ''
             })
         }
+    }
+
+    function collectDroppedFiles(dataTransfer) {
+        return new Promise((resolve) => {
+            const entries = []
+            if(!dataTransfer) {
+                resolve(entries)
+                return
+            }
+
+            const items = dataTransfer.items
+            if(!items || typeof items[0] === 'undefined' || !items[0].webkitGetAsEntry) {
+                const files = dataTransfer.files
+                if(files) {
+                    for(let i = 0; i < files.length; i++) {
+                        const f = files[i]
+                        entries.push({file: f, relativePath: f.webkitRelativePath || f.name})
+                    }
+                }
+                resolve(entries)
+                return
+            }
+
+            const roots = []
+            for(let i = 0; i < items.length; i++) {
+                const item = items[i]
+                if(item.kind === 'file') {
+                    const entry = item.webkitGetAsEntry()
+                    if(entry) {
+                        roots.push(entry)
+                    }
+                }
+            }
+
+            const traverse = (entry, basePath) => {
+                return new Promise((res) => {
+                    if(entry.isFile) {
+                        entry.file((file) => {
+                            entries.push({file, relativePath: basePath + entry.name})
+                            res()
+                        }, () => res())
+                    } else if(entry.isDirectory) {
+                        const reader = entry.createReader()
+                        const readAll = () => {
+                            reader.readEntries(async (results) => {
+                                if(!results || results.length === 0) {
+                                    res()
+                                    return
+                                }
+                                for(const r of results) {
+                                    await traverse(r, basePath + entry.name + '/')
+                                }
+                                readAll()
+                            }, () => res())
+                        }
+                        readAll()
+                    } else {
+                        res()
+                    }
+                })
+            }
+
+            Promise.all(roots.map(root => traverse(root, ''))).then(() => resolve(entries))
+        })
+    }
+
+    function onFileUploadChange(e) {
+        let path = _Elements.fileUpload.dataset
+        if(!path.fs) {
+            path = parseFilePath(window.location.pathname)
+        }
+        const files = e.target.files
+        const cnt = files.length
+        if(cnt <= 0) {
+            return
+        }
+
+        const entries = []
+        for(let i = 0; i < cnt; i++) {
+            const file = files[i]
+            entries.push({file, relativePath: file.webkitRelativePath || ''})
+        }
+
+        uploadFilesWithPaths(path.fs, path.remote, entries)
+
+        _Elements.fileUpload.value = '';
+        _Elements.fileUpload.dataset.fs = ''
+        _Elements.fileUpload.dataset.remote = ''
+    }
+
+    let _uploadModalPath = null
+
+    function setUploadModalText() {
+        const setText = (id, key) => {
+            const el = document.getElementById(id)
+            if(el) el.textContent = i18n.t(key)
+        }
+        setText('upload-modal-title', 'filePage.uploadModal.title')
+        setText('upload-dropzone-hint', 'filePage.uploadModal.dropHint')
+        setText('upload-dropzone-sub', 'filePage.uploadModal.dropSub')
+        setText('upload-pick-files-text', 'filePage.uploadModal.pickFiles')
+        setText('upload-pick-folder-text', 'filePage.uploadModal.pickFolder')
+    }
+
+    function openUploadModal(path) {
+        _uploadModalPath = path
+        setUploadModalText()
+        if(_Elements.uploadModal && _Elements.uploadModalContent) {
+            openModal(_Elements.uploadModal, _Elements.uploadModalContent)
+        }
+    }
+
+    function closeUploadModal() {
+        if(_Elements.uploadModal && _Elements.uploadModalContent) {
+            closeModal(_Elements.uploadModal, _Elements.uploadModalContent)
+        }
+        _uploadModalPath = null
+    }
+
+    function handleUploadModalFiles(fileList) {
+        if(!fileList || fileList.length === 0) {
+            return
+        }
+        const entries = []
+        for(let i = 0; i < fileList.length; i++) {
+            const f = fileList[i]
+            entries.push({file: f, relativePath: f.webkitRelativePath || ''})
+        }
+        const path = _uploadModalPath
+        if(!path) {
+            return
+        }
+        uploadFilesWithPaths(path.fs, path.remote, entries)
+        closeUploadModal()
+    }
+
+    function initUploadModal() {
+        if(!_Elements.uploadModal) {
+            return
+        }
+        const modal = _Elements.uploadModal
+
+        const hasFiles = (e) => {
+            if(!e.dataTransfer || !e.dataTransfer.types) {
+                return false
+            }
+            return Array.from(e.dataTransfer.types).includes('Files')
+        }
+
+        const closeBtn = document.getElementById('upload-modal-close')
+        if(closeBtn) {
+            closeBtn.addEventListener('click', () => closeUploadModal())
+        }
+        modal.addEventListener('click', (e) => {
+            if(e.target === modal) {
+                closeUploadModal()
+            }
+        })
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeUploadModal()
+            }
+        })
+
+        const pickFilesBtn = document.getElementById('upload-pick-files')
+        if(pickFilesBtn) {
+            pickFilesBtn.addEventListener('click', (e) => {
+                e.stopPropagation()
+                _Elements.fileUploadModal.value = ''
+                _Elements.fileUploadModal.click()
+            })
+        }
+        const pickFolderBtn = document.getElementById('upload-pick-folder')
+        if(pickFolderBtn) {
+            pickFolderBtn.addEventListener('click', (e) => {
+                e.stopPropagation()
+                _Elements.fileUploadModalDir.value = ''
+                _Elements.fileUploadModalDir.click()
+            })
+        }
+
+        _Elements.fileUploadModal.addEventListener('change', (e) => {
+            handleUploadModalFiles(e.target.files)
+            e.target.value = ''
+        })
+        _Elements.fileUploadModalDir.addEventListener('change', (e) => {
+            handleUploadModalFiles(e.target.files)
+            e.target.value = ''
+        })
+
+        const dropzone = document.getElementById('upload-dropzone')
+        if(dropzone) {
+            let counter = 0
+            dropzone.addEventListener('click', () => {
+                _Elements.fileUploadModal.value = ''
+                _Elements.fileUploadModal.click()
+            })
+            dropzone.addEventListener('dragenter', (e) => {
+                if(!hasFiles(e)) return
+                e.preventDefault()
+                counter++
+                dropzone.classList.add('border-primary', 'bg-accent/40')
+            })
+            dropzone.addEventListener('dragover', (e) => {
+                if(!hasFiles(e)) return
+                e.preventDefault()
+                if(e.dataTransfer) e.dataTransfer.dropEffect = 'copy'
+            })
+            dropzone.addEventListener('dragleave', (e) => {
+                if(!hasFiles(e)) return
+                e.preventDefault()
+                counter--
+                if(counter <= 0) {
+                    counter = 0
+                    dropzone.classList.remove('border-primary', 'bg-accent/40')
+                }
+            })
+            dropzone.addEventListener('drop', async (e) => {
+                if(!hasFiles(e)) return
+                e.preventDefault()
+                e.stopPropagation()
+                counter = 0
+                dropzone.classList.remove('border-primary', 'bg-accent/40')
+                const entries = await collectDroppedFiles(e.dataTransfer)
+                if(entries.length === 0) return
+                const path = _uploadModalPath
+                if(!path) return
+                uploadFilesWithPaths(path.fs, path.remote, entries)
+                closeUploadModal()
+            })
+        }
+
+        modal.addEventListener('dragover', (e) => {
+            if(hasFiles(e)) e.preventDefault()
+        })
+        modal.addEventListener('drop', (e) => {
+            if(hasFiles(e)) {
+                e.preventDefault()
+                e.stopPropagation()
+            }
+        })
     }
 
         function initStaticText() {
@@ -6860,6 +7219,7 @@
             await i18n.loadLocale(i18n.locale)
             window.addEventListener('popstate', (e) => { doRoute()});
             _Elements.fileUpload.addEventListener('change', (e)=>onFileUploadChange(e))
+            initUploadModal()
             if(!isLogined()) {
                 openPage(new HomePage({}))
                 _Objects.sidebar.load()
